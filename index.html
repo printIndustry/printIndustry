@@ -1,109 +1,129 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T06C6CS4SP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-T06C6CS4SP');
-</script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PrintT — футболки с твоими принтами</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Store</title>
+  <link rel="stylesheet" href="styles.css"/>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <h1 class="logo">PrintT</h1>
-      <nav class="nav">
-        <a href="#products">Футболки</a>
-        <a href="#about">О нас</a>
-        <a href="#contact">Контакты</a>
-      </nav>
-      <button id="cartBtn" class="cart-btn">Корзина (<span id="cartCount">0</span>)</button>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#">BrandName</a>
+
+    <nav class="main-nav">
+      <a data-i18n="nav_shop" href="#products">Shop</a>
+      <a data-i18n="nav_about" href="#about">About</a>
+      <a data-i18n="nav_contact" href="#contacts">Contacts</a>
+    </nav>
+
+    <div class="header-right">
+      <select id="lang-switcher" class="lang-switcher">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+        <option value="sk">SK</option>
+      </select>
+
+      <button id="cart-button" class="cart-btn">
+        <span class="cart-count" id="cart-count">0</span> 🛒
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h2>Уникальные футболки с авторскими принтами</h2>
-        <p>Качественный принт, приятный к телу материал, быстрая отправка.</p>
-        <a class="btn" href="#products">Смотреть коллекцию</a>
-      </div>
-    </section>
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1 data-i18n="hero_title">Premium T-Shirts & Hoodies</h1>
+      <p data-i18n="hero_subtitle">High-quality fabrics. Limited drops.</p>
+      <a class="cta" href="#products" data-i18n="hero_cta">Shop Now</a>
+    </div>
+  </section>
 
-    <section id="products" class="container products-section">
-      <h3>Коллекция</h3>
-      <div id="productGrid" class="product-grid">
-        <!-- Продукты будут подставлены скриптом -->
-      </div>
-    </section>
+  <section id="products" class="products container">
+    <h2 data-i18n="collection_title">Collection</h2>
 
-    <section id="about" class="container about-section">
-      <h3>О нас</h3>
-      <p>Мы печатаем авторские принты на футболках высокого качества. Поддерживаем малые тиражи и индивидуальные заказы.</p>
-    </section>
+    <div class="filters">
+      <label>
+        <span data-i18n="filter_category">Category:</span>
+        <select id="filter-category">
+          <option value="all" data-i18n="filter_all">All</option>
+          <option value="tee" data-i18n="filter_tee">T-Shirts</option>
+          <option value="hoodie" data-i18n="filter_hoodie">Hoodies</option>
+        </select>
+      </label>
 
-    <section id="contact" class="container contact-section">
-      <h3>Контакты</h3>
-      <p>Почта: <a href="mailto:info@printt.example">info@printt.example</a></p>
-    </section>
-  </main>
+      <label>
+        <span data-i18n="filter_search">Search:</span>
+        <input id="search" placeholder="Search..."/>
+      </label>
+    </div>
 
-  <!-- Модальное окно корзины -->
-  <div id="cartModal" class="cart-modal" aria-hidden="true">
-    <div class="cart-panel">
-      <button id="closeCart" class="close-btn" aria-label="Закрыть корзину">&times;</button>
-      <h4>Ваша корзина</h4>
-      <div id="cartItems" class="cart-items"></div>
-      <div class="cart-summary">
-        <div>Итого: <strong id="cartTotal">0.00 €</strong></div>
-        <button id="checkoutBtn" class="btn primary">Оформить заказ</button>
+    <div id="product-grid" class="product-grid"></div>
+  </section>
+
+  <section id="about" class="about container">
+    <h2 data-i18n="about_title">About Us</h2>
+    <p data-i18n="about_text">Independent design studio. Premium printing.</p>
+  </section>
+
+  <section id="contacts" class="contacts container">
+    <h2 data-i18n="contact_title">Contacts</h2>
+    <p>Email: info@example.com</p>
+  </section>
+</main>
+
+<!-- PRODUCT MODAL -->
+<div id="product-modal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-body">
+      <img id="modal-image" src="" alt=""/>
+      <div class="modal-info">
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <p class="price" id="modal-price"></p>
+
+        <label data-i18n="modal_size">Size:</label>
+        <select id="modal-size"></select>
+
+        <label data-i18n="modal_qty">Quantity:</label>
+        <input id="modal-qty" type="number" min="1" value="1"/>
+
+        <button id="add-to-cart" class="btn-primary" data-i18n="modal_add">Add to Cart</button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Модал оформления -->
-  <div id="checkoutModal" class="cart-modal" aria-hidden="true">
-    <div class="cart-panel">
-      <button id="closeCheckout" class="close-btn" aria-label="Закрыть">&times;</button>
-      <h4>Оформление заказа</h4>
-      <form id="checkoutForm" class="checkout-form">
-        <label>Имя
-          <input type="text" id="customerName" required />
-        </label>
-        <label>Email
-          <input type="email" id="customerEmail" required />
-        </label>
-        <label>Адрес для отправки
-          <input type="text" id="customerAddress" required />
-        </label>
-        <div class="order-preview">
-          <h5>Содержимое заказа</h5>
-          <div id="orderPreview"></div>
-          <div>Итого: <strong id="orderTotal">0.00 €</strong></div>
-        </div>
-        <button type="submit" class="btn primary">Отправить заказ</button>
-      </form>
-      <div id="orderSuccess" class="order-success" hidden>
-        <h5>Спасибо — заказ принят!</h5>
-        <p>Мы отправим подтверждение на указанный email.</p>
-        <button id="closeSuccess" class="btn">Закрыть</button>
-      </div>
-    </div>
+<!-- CART -->
+<aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+  <div class="cart-header">
+    <h3 data-i18n="cart_title">Cart</h3>
+    <button id="close-cart">✕</button>
   </div>
 
-  <footer class="site-footer">
-    <div class="container">
-      <small>© <span id="year"></span> PrintT — все права защищены</small>
-    </div>
-  </footer>
+  <div id="cart-items" class="cart-items"></div>
 
-  <script src="script.js"></script>
+  <div class="cart-footer">
+    <div class="cart-total" data-i18n="cart_total">Total:</div>
+    <span id="cart-total">0 ₽</span>
+
+    <button id="checkout-btn" class="btn-primary" data-i18n="checkout_btn">
+      Checkout
+    </button>
+  </div>
+</aside>
+
+<div id="overlay" class="overlay" hidden></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> BrandName</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
